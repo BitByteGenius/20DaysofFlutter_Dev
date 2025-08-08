@@ -1,9 +1,23 @@
+class CatalogModel{
+  static final items = [
+  Item(
+    id: 1,
+    name: "Lenevo Thinkpad",
+    desc:
+        "Thinkpad is a series of business-oriented laptop computers and tablets designed, developed, marketed, and sold by Lenovo.",
+    price: 50000,
+    image: "https://m.media-amazon.com/images/I/71BY+Xg9OuL._SX522_.jpg",
+    color: "#33505a",
+  ),
+];
+}
+
 class Item {
   final String name;
   final String desc;
   final num price;
   final String image;
-  final String id;
+  final int id;
   final String color;
 
   const Item({
@@ -19,7 +33,7 @@ class Item {
 
 final product = [
   Item(
-    id: "RRRR001",
+    id: 1,
     name: "Lenevo Thinkpad",
     desc:
         "Thinkpad is a series of business-oriented laptop computers and tablets designed, developed, marketed, and sold by Lenovo.",
