@@ -4,9 +4,8 @@ import 'package:flutter_application_21/models/catalog.dart';
 class ItemWidget extends StatelessWidget {
   final Item item;
 
-  const ItemWidget({Key? key, required this.item})
-      : assert(item != null),
-        super(key: key);
+  const ItemWidget({super.key, required this.item})
+      : assert(item != null);
 
   @override
   Widget build(BuildContext context) {
