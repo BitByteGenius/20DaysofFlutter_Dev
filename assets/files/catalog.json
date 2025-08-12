@@ -22,7 +22,7 @@
       "name": "Dell XPS 13",
       "desc": "Dell XPS 13 features an infinity-edge display and powerful performance for productivity and entertainment.",
       "price": 88000,
-      "image": "https://m.media-amazon.com/images/I/71N3-FFGK9L._SX679_.jpg",
+      "image": "https://m.media-amazon.com/images/I/61TgK9fJD7L._AC_SL1500_.jpg",
       "color": "#1e2a38"
     },
     {
@@ -30,7 +30,7 @@
       "name": "HP Spectre x360",
       "desc": "HP Spectre x360 is a 2-in-1 laptop with premium build, touch screen, and strong performance.",
       "price": 105000,
-      "image": "https://m.media-amazon.com/images/I/71gBYAepvEL._SX679_.jpg",
+      "image": "https://m.media-amazon.com/images/I/61Pm2jBbvrL._AC_SL1300_.jpg",
       "color": "#4b3832"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Asus ROG Zephyrus G14",
       "desc": "Asus ROG Zephyrus G14 is a high-performance gaming laptop with a sleek design and powerful hardware.",
       "price": 120000,
-      "image": "https://m.media-amazon.com/images/I/71vdTUm3W-L._SX679_.jpg",
+      "image": "https://m.media-amazon.com/images/I/51D4dVoM30L.__AC_SX300_SY300_QL70_FMwebp_.jpg",
       "color": "#2d2d2d"
     },
     {
@@ -46,7 +46,7 @@
       "name": "Acer Swift 3",
       "desc": "Acer Swift 3 offers lightweight portability, strong battery life, and fast performance for everyday tasks.",
       "price": 65000,
-      "image": "https://m.media-amazon.com/images/I/71NkgObJ6eL._SX679_.jpg",
+      "image": "https://m.media-amazon.com/images/I/51DF5B91M2L.__AC_SY300_SX300_QL70_FMwebp_.jpg",
       "color": "#5f6a72"
     },
     {
@@ -62,7 +62,7 @@
       "name": "Razer Blade 15",
       "desc": "Razer Blade 15 is a sleek gaming laptop with powerful graphics, advanced cooling, and premium build.",
       "price": 145000,
-      "image": "https://m.media-amazon.com/images/I/71JFyZ3MwVL._SX679_.jpg",
+      "image": "https://m.media-amazon.com/images/I/71kBeFDgCkL.__AC_SX300_SY300_QL70_FMwebp_.jpg",
       "color": "#000000"
     },
     {
@@ -70,7 +70,7 @@
       "name": "Samsung Galaxy Book3 Pro",
       "desc": "Samsung Galaxy Book3 Pro offers an AMOLED display, lightweight design, and powerful performance.",
       "price": 98000,
-      "image": "https://m.media-amazon.com/images/I/71QQTR4q1IL._SX679_.jpg",
+      "image": "https://m.media-amazon.com/images/I/71kBeFDgCkL.__AC_SX300_SY300_QL70_FMwebp_.jpg",
       "color": "#223344"
     },
     {
@@ -78,7 +78,7 @@
       "name": "LG Gram 17",
       "desc": "LG Gram 17 is an ultra-lightweight laptop with a large display and long battery life for productivity.",
       "price": 115000,
-      "image": "https://m.media-amazon.com/images/I/71bVJ2LRH1L._SX679_.jpg",
+      "image": "https://m.media-amazon.com/images/I/71kBeFDgCkL.__AC_SX300_SY300_QL70_FMwebp_.jpg",
       "color": "#cccccc"
     }
   ]
