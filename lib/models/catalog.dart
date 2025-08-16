@@ -3,6 +3,19 @@ import 'dart:convert';
 
 class CatalogModel {
   static List<Item> items = [];
+
+  //Get item get by ID
+
+  static Item? getById(int id) {
+    try {
+      return items.firstWhere((element) => element.id == id);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Get item by position
+  static Item getByPosition(int pos) => items[pos];
 }
 
 class Item {
