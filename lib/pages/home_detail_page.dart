@@ -6,35 +6,29 @@ import 'package:velocity_x/velocity_x.dart';
 class HomeDetailPage extends StatelessWidget {
   final Item catalog;
 
- const HomeDetailPage({
-  Key? key,
-  required this.catalog,
-}) : super(key: key);
+  const HomeDetailPage({super.key, required this.catalog});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(backgroundColor: Colors.transparent),
       backgroundColor: MyTheme.creamColor,
       bottomNavigationBar: Container(
         color: Colors.white,
-        child: ButtonBar(
-                alignment: MainAxisAlignment.spaceBetween,
-                buttonPadding: EdgeInsets.zero,
-                children: [
-                  
-                  "\$${catalog.price}".text.bold.xl3.make(),
-                  ElevatedButton(onPressed: (){},
-                  style: ButtonStyle(
-                    backgroundColor: WidgetStateProperty.all(MyTheme.creamColor),
-        
-                    shape: WidgetStateProperty.all(
-                      StadiumBorder(),
-                    )
-                  ),
-                   child: "Buy".text.make(),
-                   ).wh(100, 35),
-                ],
-              ).py32(),
+        child: OverflowBar(
+          alignment: MainAxisAlignment.spaceBetween,
+          children: [
+            "\$${catalog.price}".text.bold.xl3.make(),
+            ElevatedButton(
+              onPressed: () {},
+              style: ButtonStyle(
+                backgroundColor: WidgetStateProperty.all(MyTheme.creamColor),
+
+                shape: WidgetStateProperty.all(StadiumBorder()),
+              ),
+              child: "Add to Cart".text.make(),
+            ).wh(120, 35),
+          ],
+        ).py32(),
       ),
       body: SafeArea(
         bottom: false,
@@ -46,20 +40,27 @@ class HomeDetailPage extends StatelessWidget {
             ).h32(context),
             Expanded(
               child: VxArc(
-               height: 30.0,
-               arcType: VxArcType.convey,
-               edge: VxEdge.top,
-              child: Container(
-                color: Colors.white,
-                child: Column(
-                  children: [
-                    catalog.name.text.xl4.bold.make(),
-                    catalog.desc.text.textStyle(context.captionStyle).xl.make(),
-                    10.heightBox,
-                  ],
-                ).py64(),
+                height: 30.0,
+                arcType: VxArcType.convey,
+                edge: VxEdge.top,
+                child: Container(
+                  color: Colors.white,
+                  child: Column(
+                    children: [
+                      catalog.name.text.xl4.bold.make(),
+                      catalog.desc.text.center
+                          .textStyle(context.captionStyle)
+                          .xl
+                          .make(),
+                      10.heightBox,
+                      "Display a top abr with tittle and action widget that hold and updates no intrest state management libraries".text.textStyle(context.captionStyle)
+                      .make().p16()
+                      
+                    ],
+                  ).py64(),
+                ),
               ),
-            ))
+            ),
           ],
         ),
       ),

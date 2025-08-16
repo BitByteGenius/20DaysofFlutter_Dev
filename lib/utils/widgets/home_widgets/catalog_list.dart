@@ -6,6 +6,8 @@ import 'package:flutter_application_21/utils/widgets/themes.dart';
 import 'package:velocity_x/velocity_x.dart';
 
 class CatalogList extends StatelessWidget {
+  const CatalogList({super.key});
+
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +68,7 @@ class CatalogItem extends StatelessWidget {
                     StadiumBorder(),
                   )
                 ),
-                 child: "Buy".text.make(),
+                 child: "Add to cart".text.make(),
                  )
               ],
             ).pOnly(right: 8.0)
