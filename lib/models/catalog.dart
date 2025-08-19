@@ -2,6 +2,15 @@
 import 'dart:convert';
 
 class CatalogModel {
+   // Singleton instance
+  static final CatModel  = CatalogModel._internal();
+
+  // Private constructor
+  CatalogModel._internal();
+
+  // Factory constructor returns the same instance
+  factory CatalogModel() => CatModel;
+
   static List<Item> items = [];
 
   //Get item get by ID

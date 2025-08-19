@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_21/models/cart.dart';
 import 'package:flutter_application_21/models/catalog.dart';
 import 'package:flutter_application_21/pages/home_detail_page.dart';
 import 'package:flutter_application_21/utils/widgets/home_widgets/catalog_image.dart';
@@ -14,7 +15,7 @@ class CatalogList extends StatelessWidget {
       shrinkWrap: true,
       itemCount: CatalogModel.items.length,
       itemBuilder: (context, index) {
-        final catalog = CatalogModel.items [index];
+        final catalog = CatalogModel.items[index];
         return InkWell(
           onTap: () => Navigator.push(
             context,
@@ -57,17 +58,7 @@ class CatalogItem extends StatelessWidget {
                   //buttonPadding: EdgeInsets.zero,
                   children: [
                     "\$${catalog.price}".text.bold.xl.make(),
-                    ElevatedButton(
-                      onPressed: () {},
-                      style: ButtonStyle(
-                        backgroundColor: WidgetStateProperty.all(
-                          MyTheme.creamColor,
-                        ),
-
-                        shape: WidgetStateProperty.all(StadiumBorder()),
-                      ),
-                      child: "Add to cart".text.make(),
-                    ),
+                    _AddToCart(catalog: catalog),
                   ],
                 ).pOnly(right: 8.0),
               ],
@@ -76,5 +67,37 @@ class CatalogItem extends StatelessWidget {
         ],
       ),
     ).white.roundedLg.square(150).make().py16();
+  }
+}
+
+class _AddToCart extends StatefulWidget {
+  final Item catalog;
+  const _AddToCart({super.key, required this.catalog,
+  });
+
+  @override
+  _AddToCartState createState() => _AddToCartState();
+}
+
+class _AddToCartState extends State<_AddToCart> {
+  bool isAdded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: () {
+        isAdded = !isAdded;
+        final catalog = CatalogModel();
+        final cart = CartModel();
+        cart.catalog = catalog;
+        cart.add(widget.catalog);
+        setState(() {});
+      },
+      style: ButtonStyle(
+        backgroundColor: WidgetStateProperty.all(MyTheme.creamColor),
+        shape: WidgetStateProperty.all(StadiumBorder()),
+      ),
+      child: isAdded ? Icon(Icons.done) : "Add to cart".text.make(),
+    );
   }
 }

@@ -1,8 +1,18 @@
 import 'package:flutter_application_21/models/catalog.dart';
 
 class CartModel {
-  //catalog field
 
+   // Singleton instance
+  static final CartModel _cartModel = CartModel._internal();
+
+  // Private constructor
+  CartModel._internal();
+
+  // Factory constructor returns the same instance
+  factory CartModel() => _cartModel;
+
+
+  //catalog field
   late CatalogModel _catalog;
 
   //Collection of ids- store ids of each item
@@ -12,7 +22,6 @@ class CartModel {
   CatalogModel get catalog => _catalog;
 
   set catalog(CatalogModel newCatalog) {
-    assert(newCatalog != null);
     _catalog = newCatalog;
   }
 
