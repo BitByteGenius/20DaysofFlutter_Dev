@@ -24,7 +24,7 @@ class CartPage extends StatelessWidget {
 class _CartTotal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-      final cart = CartModel();
+    final cart = CartModel();
 
     return SizedBox(
       height: 200,
@@ -58,19 +58,27 @@ class CartList extends StatefulWidget {
 }
 
 class _CartListState extends State<CartList> {
+  final _cart = CartModel();
+
   @override
   Widget build(BuildContext context) {
-    final cart = CartModel();
-    return ListView.builder(
-      itemCount: cart.item.length,
-      itemBuilder: (context, index) => ListTile(
-        leading: Icon(Icons.done),
-        trailing: IconButton(
-          icon: Icon(Icons.remove_circle_outline),
-          onPressed: () {},
-        ),
-        title: cart.item[index].name.text.make(),
-      ),
-    );
+    return (_cart.item.isEmpty)
+        ? "Nothing to show".text.xl3.make()
+        : ListView.builder(
+            itemCount: _cart.item.length,
+            itemBuilder: (context, index) => ListTile(
+              leading: Icon(Icons.done),
+              trailing: IconButton(
+                icon: Icon(Icons.remove_circle_outline),
+                onPressed: () {
+                  _cart.remove(_cart.item[index]);
+                  setState(() {
+                    
+                  });
+                },
+              ),
+              title: _cart.item[index].name.text.make(),
+            ),
+          );
   }
 }

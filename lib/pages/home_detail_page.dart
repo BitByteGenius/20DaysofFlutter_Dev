@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_21/models/catalog.dart';
+import 'package:flutter_application_21/utils/widgets/home_widgets/add_to_cart.dart';
 import 'package:flutter_application_21/utils/widgets/themes.dart';
 import 'package:velocity_x/velocity_x.dart';
 
@@ -18,15 +19,8 @@ class HomeDetailPage extends StatelessWidget {
           alignment: MainAxisAlignment.spaceBetween,
           children: [
             "\$${catalog.price}".text.bold.xl3.make(),
-            ElevatedButton(
-              onPressed: () {},
-              style: ButtonStyle(
-                backgroundColor: WidgetStateProperty.all(MyTheme.creamColor),
-
-                shape: WidgetStateProperty.all(StadiumBorder()),
-              ),
-              child: "Add to Cart".text.make(),
-            ).wh(120, 35),
+            AddToCart(catalog: catalog)
+            .wh(120, 35),
           ],
         ).py32(),
       ),
