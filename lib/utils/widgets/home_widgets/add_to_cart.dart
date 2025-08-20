@@ -6,28 +6,23 @@ import 'package:flutter_application_21/models/catalog.dart';
 import 'package:flutter_application_21/models/cart.dart';
 
 
-class AddToCart extends StatefulWidget {
+class AddToCart extends StatelessWidget {
   final Item catalog;
-  const AddToCart({super.key, required this.catalog});
+  AddToCart({super.key, required this.catalog});
 
-  @override
-  _AddToCartState createState() => _AddToCartState();
-}
 
-class _AddToCartState extends State<AddToCart> {
   final _cart = CartModel();
   @override
   Widget build(BuildContext context) {
-    bool isInCart = _cart.item.contains(widget.catalog) ?? false;
+    bool isInCart = _cart.item.contains(catalog) ?? false;
     return ElevatedButton(
       onPressed: () {
         if (!isInCart) {
           isInCart = isInCart.toggle();
-          final catalog = CatalogModel();
+          final _catalog = CatalogModel();
           //final cart = CartModel();
-          _cart.catalog = catalog;
-          _cart.add(widget.catalog);
-          setState(() {});
+          _cart.catalog = _catalog;
+          _cart.add(catalog);
         }
       },
       style: ButtonStyle(

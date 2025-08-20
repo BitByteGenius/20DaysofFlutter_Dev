@@ -15,7 +15,7 @@ class CartPage extends StatelessWidget {
         title: "Cart".text.make(),
       ),
       body: Column(
-        children: [CartList().p32().expand(), Divider(), _CartTotal()],
+        children: [_CartList().p32().expand(), Divider(), _CartTotal()],
       ),
     );
   }
@@ -50,14 +50,7 @@ class _CartTotal extends StatelessWidget {
   }
 }
 
-class CartList extends StatefulWidget {
-  const CartList({super.key});
-
-  @override
-  _CartListState createState() => _CartListState();
-}
-
-class _CartListState extends State<CartList> {
+  class _CartList extends StatelessWidget{
   final _cart = CartModel();
 
   @override
@@ -72,9 +65,7 @@ class _CartListState extends State<CartList> {
                 icon: Icon(Icons.remove_circle_outline),
                 onPressed: () {
                   _cart.remove(_cart.item[index]);
-                  setState(() {
-                    
-                  });
+                  
                 },
               ),
               title: _cart.item[index].name.text.make(),
