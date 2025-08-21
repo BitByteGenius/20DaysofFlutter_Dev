@@ -25,17 +25,26 @@ class CartPage extends StatelessWidget {
 class _CartTotal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final CartModel cart = (VxState.store as MyStore).cart;
 
     return SizedBox(
       height: 200,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          "\$${cart.totalPrice}".text.xl5.color(context.theme.cardColor).make(),
-          30.widthBox,
-          ElevatedButton(
-            onPressed: () {
+          VxConsumer<MyStore>(
+             mutations: {RemoveMutation},
+             builder: (context, store, status) {
+             final CartModel cart = (VxState.store as MyStore).cart;
+             return "\$${cart.totalPrice}"
+             .text
+             .xl5
+             .color(context.theme.cardColor)
+             .make();
+              },
+              ),
+                30.widthBox,
+                ElevatedButton(
+               onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: "Buying not supported yet".text.make()),
               );
@@ -54,21 +63,24 @@ class _CartTotal extends StatelessWidget {
 class _CartList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final CartModel cart = (VxState.store as MyStore).cart;
-    return (cart.item.isEmpty)
-        ? "Nothing to show".text.xl3.make()
-        : ListView.builder(
-            itemCount: cart.item.length,
-            itemBuilder: (context, index) => ListTile(
-              leading: Icon(Icons.done),
-              trailing: IconButton(
-                icon: Icon(Icons.remove_circle_outline),
-                onPressed: () {
-                  cart.remove(cart.item[index]);
-                },
-              ),
-              title: cart.item[index].name.text.make(),
-            ),
-          );
+    return VxBuilder(
+      mutations: {RemoveMutation},
+      builder: (context, _, __) {
+        final CartModel cart = (VxState.store as MyStore).cart;
+        return (cart.item.isEmpty)
+            ? "Nothing to show".text.xl3.make()
+            : ListView.builder(
+                itemCount: cart.item.length,
+                itemBuilder: (context, index) => ListTile(
+                  leading: Icon(Icons.done),
+                  trailing: IconButton(
+                    icon: Icon(Icons.remove_circle_outline),
+                    onPressed: () => RemoveMutation(cart.item[index]),
+                  ),
+                  title: cart.item[index].name.text.make(),
+                ),
+              );
+      },
+    );
   }
 }

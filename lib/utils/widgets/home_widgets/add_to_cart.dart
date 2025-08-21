@@ -13,7 +13,7 @@ class AddToCart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return VxBuilder(
-      mutations: {AddMutation},
+      mutations: {AddMutation, RemoveMutation},
       builder: (context, _, __) {
         final CartModel cart = (VxState.store as MyStore).cart;
         bool isInCart = cart.item.contains(catalog) ?? false;
