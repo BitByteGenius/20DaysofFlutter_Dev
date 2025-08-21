@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_21/models/cart.dart';
 import 'package:flutter_application_21/models/catalog.dart';
 import 'package:flutter_application_21/pages/home_detail_page.dart';
 import 'package:flutter_application_21/utils/widgets/home_widgets/add_to_cart.dart';
 import 'package:flutter_application_21/utils/widgets/home_widgets/catalog_image.dart';
-import 'package:flutter_application_21/utils/widgets/themes.dart';
 import 'package:velocity_x/velocity_x.dart';
 
 class CatalogList extends StatelessWidget {
