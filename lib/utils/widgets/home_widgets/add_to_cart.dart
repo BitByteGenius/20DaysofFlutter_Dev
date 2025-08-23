@@ -25,8 +25,8 @@ class AddToCart extends StatelessWidget {
             }
           },
           style: ButtonStyle(
-            backgroundColor: MaterialStateProperty.all(MyTheme.creamColor),
-            shape: MaterialStateProperty.all(const StadiumBorder()),
+            backgroundColor: WidgetStateProperty.all(MyTheme.creamColor),
+            shape: WidgetStateProperty.all(const StadiumBorder()),
           ),
           child: isInCart
               ? const Icon(Icons.done)
